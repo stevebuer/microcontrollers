@@ -11,7 +11,7 @@ MSPDEBUG = mspdebug
 DEVICE = MSP430G2553
 FLASH_DEVICE ?= rf2500
 
-SOURCES = app/main.c driver/DHT11_LIB.c
+SOURCES = app/main.c app/uart.c driver/DHT11_LIB.c
 OBJECTS = $(SOURCES:%.c=build/%.o)
 TARGET = build/$(DEVICE)
 MAP = $(TARGET).map

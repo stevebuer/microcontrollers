@@ -26,6 +26,7 @@
 #include <msp430.h>
 #include <in430.h>
 #include <DHT11_LIB.h>
+#include "uart.h"
 
 unsigned char RH_byte1;
 unsigned char RH_byte2;
@@ -52,7 +53,7 @@ void main(void) {
 	
 	while(1){
 		//Must wait 1 second initially and between all reads
-		if(SECOND_TIMER >= 5){		//5 @ CCR0 = 50000 & div 4
+		if(SECOND_TIMER >= 50){	//50 @ CCR0 = 50000 & div 4
 			// Manual way to gather all data without array
 			/*
 			start_Signal();
@@ -66,15 +67,31 @@ void main(void) {
 			*/
 
 			//	Simple way to gather all data with one instruction
-			read_Packet(Packet);
-			RH_byte1 =	Packet[0];
-			RH_byte2 =	Packet[1];
-			T_byte1 =	Packet[2];
-			T_byte2 =	Packet[3];
-			checksum =	Packet[4];
+			if (read_Packet(Packet)) {
+				unsigned char checksum_ok = check_Checksum(Packet);
 
-			if (check_Checksum(Packet))
-				SET (P1OUT, 0x40);
+				RH_byte1 =	Packet[0];
+				RH_byte2 =	Packet[1];
+				T_byte1 =	Packet[2];
+				T_byte2 =	Packet[3];
+				checksum =	Packet[4];
+
+				uart_puts("RH=");
+				uart_put_u8(RH_byte1);
+				uart_putc('.');
+				uart_put_u8(RH_byte2);
+				uart_puts("% Temp=");
+				uart_put_u8(T_byte1);
+				uart_putc('.');
+				uart_put_u8(T_byte2);
+				uart_puts("C checksum=");
+				uart_puts(checksum_ok ? "OK\r\n" : "BAD\r\n");
+
+				if (checksum_ok)
+					SET (P1OUT, 0x40);
+			} else {
+				uart_puts("DHT11 read failed\r\n");
+			}
 
 			SET (TACTL, TACLR);
 			SET (TA0CTL, 0x10);
@@ -97,5 +114,6 @@ void init(){
 	TACCTL0 = CCIE;				// Enable interrupt
 	TA0CTL = TASSEL_2 + ID_2 + MC_1 + TACLR;	// SMCLK, div 4, up mode,
 												// clear timer
+	uart_init();
 	_enable_interrupts();					//Enable global interrupt
 }
