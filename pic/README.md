@@ -2,7 +2,7 @@
 
 I have a few of these chips and a K150 programmer.
 
-* [PIC12F675](pic12f675/README.md)
+* [PIC12F675](PIC12F675.md)
 * PIC16x
 
 ## Programming
@@ -72,8 +72,7 @@ sudo dpkg -i ../<package_name>-<version>_<architecture>.deb
 * [Register Banking](https://www.microcontrollertips.com/pic-16f-and-register-banking-explained)
 * [gputils](https://gputils.sourceforge.io)
 * [MPLAB XC8](https://ww1.microchip.com/downloads/en/DeviceDoc/MPLAB%20XC8%20PIC%20Assembler%20User%27s%20Guide%2050002974A.pdf)
-* [SDCC](https://sdcc.sourceforge.net) -- PIC support is unmaintained
+* [SDCC](https://sdcc.sourceforge.net)
 * [K150 PIC Programmer](https://www.sigmaelectronica.net/manuals/K150.pdf)
 * [picpro.py program](https://pypi.org/project/picpro)
 * [kitsrus pic programmer](http://www.kitsrus.com/pic.html)
-
