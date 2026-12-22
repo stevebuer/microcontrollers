@@ -1,0 +1,12 @@
+AS = gpasm
+SRC = serial.asm
+TARGET = 12f675
+
+all: 
+	$(AS) -p $(TARGET) $(SRC)
+
+clean:
+	rm -f *.cod *.hex *.lst
+
+flash:
+	picpro program -p /dev/ttyUSB0 -i serial.hex -t 12F675
