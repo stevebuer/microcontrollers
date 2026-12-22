@@ -12,6 +12,8 @@
 *.hex
 *.bin
 *.o
+# gpasm artifacts
+*.cod
 # Python
 .venv/*
 # Stm32

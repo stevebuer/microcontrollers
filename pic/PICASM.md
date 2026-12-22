@@ -62,8 +62,8 @@ No conditional branching, only single skip conditional.
 
 | Mnemonic | Description | Function | Flags |
 | --- | --- | --- | --- |
-| BTFSC f,b | bit test, skip if clear | | |
-| BTFSS f,b | bit test, skip if set | | | |
+| BTFSC f,b | bit test file, skip if clear | | |
+| BTFSS f,b | bit test file, skip if set | | | |
 | DECFSZ f,d | decrement f, skip if 0 | | |
 | INCFSZ f,d | increment f, skip if 0 | | |
 | GOTO k | jump | k ⟶ PC ||
