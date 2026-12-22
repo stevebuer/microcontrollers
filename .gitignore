@@ -16,6 +16,8 @@
 *.cod
 # Python
 .venv/*
+__pycache__/
+*.py[codz]
 # Stm32
 stm32/f0/i2c-ll/.cache/*
 stm32/f0/i2c-ll/Drivers/*
@@ -23,3 +25,5 @@ stm32/f0/stm32f0discovery/Drivers/*
 stm32/f0/stm32f030f4/iot-sensor-monitor/Drivers/*
 stm32/f4/stm32f4discovery/Template/Drivers/*
 stm32/f4/stm32f4discovery/Template/Middlewares/*
+# Steve
+datasheet/

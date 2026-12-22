@@ -43,7 +43,7 @@ __sbit s5_prev = 0;
 
 /* systick 1 ms */
 
-int systick = 0;
+uint16_t systick = 0;
 __sbit tock;
 
 /* uart */
@@ -134,12 +134,22 @@ void hex_digit(unsigned char c)
         putchar("0123456789ABCDEF"[c & 0x0F]);
 }
 
+void read_sensor()
+{
+	uint16_t raw_temp;
+
+	raw_temp = ds18b20_read_raw();
+
+	hex_digit((raw_temp >> 8) & 0xFF);
+	hex_digit(raw_temp & 0xFF);
+
+	putchar('\n');
+}
+
 /* main */
 
 int main(void)
 {
-	uint16_t raw_temp;
-
 	uart_init();
 
 	puts("ok");
@@ -168,15 +178,8 @@ int main(void)
 
 		/* temperature convert */
 
-		if (s4) {
-
-			raw_temp = ds18b20_read_raw();
-
-			hex_digit((raw_temp >> 8) & 0xFF);
-			hex_digit(raw_temp & 0xFF);
-
-			putchar('\n');
-		}
+		if (s4)
+			read_sensor();
 
 		/* scope calibrate timings */
 
@@ -199,7 +202,7 @@ int main(void)
 		if (systick > 60000) {
 
 			read_sensor();
-			telemetry();
+
 			systick = 0;
 		}
 	}

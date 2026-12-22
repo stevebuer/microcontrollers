@@ -3,36 +3,6 @@
 #ifndef GPIO_H
 #define GPIO_H
 
-#include <stdint.h>
-
-/* GPIO register layout */
-
-typedef struct {
-    volatile uint32_t MODER;    // mode register
-    volatile uint32_t OTYPER;   // output type
-    volatile uint32_t OSPEEDR;  // output speed
-    volatile uint32_t PUPDR;    // pull-up/pull-down
-    volatile uint32_t IDR;      // input data
-    volatile uint32_t ODR;      // output data
-    volatile uint32_t BSRR;     // bit set/reset
-    volatile uint32_t LCKR;     // config lock
-    volatile uint32_t AFRL;     // alt function low
-    volatile uint32_t AFRH;     // alt function high
-    volatile uint32_t BRR;      // bit reset
-} GPIO_t;
-
-/* Base addresses for GPIO ports */
-
-#define GPIOA ((GPIO_t*)0x48000000)
-#define GPIOB ((GPIO_t*)0x48000400)
-#define GPIOC ((GPIO_t*)0x48000800)
-#define GPIOD ((GPIO_t*)0x48000C00)
-#define GPIOF ((GPIO_t*)0x48001400)
-
-/* Reset and Clock Control (RCC) register for enabling GPIO clocks */
-
-#define RCC_AHBENR (*(volatile uint32_t*)0x40021014)
-
 /* GPIO configuration enums */
 
 typedef enum {

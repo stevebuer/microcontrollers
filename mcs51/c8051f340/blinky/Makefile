@@ -8,7 +8,7 @@ CFLAGS   = --model-small --std-sdcc11 --opt-code-size --debug
 LDFLAGS  =
 
 SRC_DIR  = src
-INC_DIR  = include
+INC_DIR  = inc
 BUILD    = build
 
 SRCS     = $(wildcard $(SRC_DIR)/*.c)
