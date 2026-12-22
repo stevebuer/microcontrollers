@@ -13,7 +13,7 @@
 
 ; Constants
 
-LED0 	EQU 0x04	 		; LED Pin 5 (GPIO2)
+LED0 	EQU 0x01	 		; LED on GP0 pin 7
 
 ; RAM Addresses 0x20 - 0x5F (64 bytes)
 
@@ -21,9 +21,7 @@ COUNT	EQU 0x20			; loop count variable
 
 ; main program
 
-        clrf GPIO  		; Setup GPIO Bank 0
-
-	movlw 0x07		; Comparator control CM2:CM0 --> off
+	movlw 0x07		; Comparator control CM2:CM0 off
 	movwf CMCON
 
 	bsf STATUS, RP0 	; Switch to Bank 1
@@ -33,7 +31,8 @@ COUNT	EQU 0x20			; loop count variable
  	movlw 0 		; All pins output
  	movwf TRISIO
 
-LOOP:	movlw 255		; load loop count
+LOOP:	
+	movlw 255		; load loop count
  	movwf COUNT		; decrement and compare
 
 	nop			; do work
@@ -43,7 +42,8 @@ LOOP:	movlw 255		; load loop count
 	btfss STATUS, Z		; check zero flag, skip next if zero flag is 1
 	goto LOOP
 
-BLINK:	movlw LED0
+BLINK:	
+	movlw LED0
 
 	goto LOOP
 
