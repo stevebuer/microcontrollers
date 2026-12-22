@@ -18,7 +18,8 @@ LED0 	equ 0x01		; LED on GP0
 
 ; RAM addresses 0x20 - 0x5F (64 bytes)
 
-cnt	equ 0x20		; loop count variable
+cnt_i	equ 0x20		; loop count variables
+cnt_j	equ 0x21
 
 ; main
 	org 0
@@ -52,15 +53,29 @@ led_on:
 ; delay routine -- can put count in w.
 
 delay:	
-	movlw .255		; load loop count
- 	movwf cnt		; decrement and compare
-loop:
+	movlw .255		; load outer loop count
+ 	movwf cnt_i
+
+here1:
+
+; init inner loop
+
+	movlw .255		; load inner loop count
+ 	movwf cnt_j
+
+; iterate inner loop
+
+here2:	
 	nop			; do work
-
-	decf cnt, F		; decrement reg fil
-
+	decf cnt_j, F		; decrement reg j file
 	btfss STATUS, Z		; check zero flag, skip next if flag = 1
-	goto loop
+	goto here2
+
+; outer decrement and test
+
+	decf cnt_i, F		; decrement reg i file
+	btfss STATUS, Z		; check zero flag, skip next if flag = 1
+	goto here1
 
 	return
 
