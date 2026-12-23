@@ -11,8 +11,8 @@ include <p12f675.inc>
 
         __CONFIG _INTRC_OSC_NOCLKOUT & _WDT_OFF & _PWRTE_ON & _MCLRE_OFF & _BODEN_OFF & _CP_OFF & _CPD_OFF
 
-LED_PIN	equ	0x01
-TX_PIN	equ	0x02
+LED_PIN	equ	GP0
+TX_PIN	equ	GP1
 
 cblock  0x20
 	led_state
