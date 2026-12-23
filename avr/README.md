@@ -1,22 +1,8 @@
-# AVR Chips
+# Bare Metal AVR
 
-Atmel (now Microchip) AVR 8-bit microcontrollers.
+I have a few of these bare chips.
 
-I have a small collection of these.
-
-## Boards
-
-* Arduino Uno
-* Arduino Nano
-* Arduino Pro Mini
-* Adafruit Trinket 3V
-* Adafruit Trinket 5V
-* Digispark
-* Attiny85 Minimal (HW-260)
-
-## Bare Chips
-
-* ATmega328P
+* ATmega 328P
 * ATtiny 85
 
 ## Development tools

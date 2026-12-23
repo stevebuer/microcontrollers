@@ -1,8 +1,18 @@
 # Arduino Test Sketches
 
-Test programs and example code for my collection of peripheral boards.
+Test programs for my collection of Arduino boards and peripherals.
 
 <img src="ds1307.jpg" width="200">
+
+## Boards
+
+* Arduino Uno
+* Arduino Nano
+* Arduino Pro Mini
+* Adafruit Trinket 3V
+* Adafruit Trinket 5V
+* Digispark
+* Attiny85 Minimal (HW-260)
 
 ## Peripherals
 

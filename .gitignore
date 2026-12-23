@@ -27,3 +27,4 @@ stm32/f4/stm32f4discovery/Template/Drivers/*
 stm32/f4/stm32f4discovery/Template/Middlewares/*
 # Steve
 datasheet/
+build/
