@@ -2,7 +2,7 @@
 
 ARM Cortex M0 @ 48 Mhz
 
-<img src="stm32f030f4p6.jpg" width="300">
+<img src="../stm32f030f4p6.jpg" width="300">
 
 * [STM32F030F4P6](STM32F030F4P6.md)
 * STM32F0DISCOVERY
@@ -36,8 +36,7 @@ export OBJCOPY=arm-none-eabi-objcopy
 export CFLAGS="-ICore/Inc -IUser"
 alias mcc="$CC $CFLAGS"
 ```
-
 ## References
 
-* [STM32F030F4 Datasheet](https://www.st.com/resource/en/datasheet/stm32f030f4.pdf)
-* [RM0360 Programmer's Reference Manual](https://www.st.com/resource/en/reference_manual/dm00091010-stm32f030x4x6x8xc-and-stm32f070x6xb-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+1. [STM32F030F4 Datasheet](https://www.st.com/resource/en/datasheet/stm32f030f4.pdf)
+2. [RM0360 Programmer's Reference Manual](https://www.st.com/resource/en/reference_manual/dm00091010-stm32f030x4x6x8xc-and-stm32f070x6xb-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
