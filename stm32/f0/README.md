@@ -1,38 +1,20 @@
 # STM32F0 MCU Series
 
-[ST Micro](https://www.st.com/en/microcontrollers-microprocessors/stm32f0-series.html) 32 bit ARM Cortex M0 at 48 Mhz.
+ARM Cortex M0 @ 48 Mhz
 
-* Value Line F0x0
-* Access Line F0x1
-* USB Line F0x2
-* Low Voltage F0x8
+<img src="stm32f030f4p6.jpg" width="300">
 
-<img src="stm32f030f4p6.jpg" width="200">
+* [STM32F030F4P6](STM32F030F4P6.md)
+* STM32F0DISCOVERY
 
-## Development Notes
+## Firmware Package
 
 [STM32F0 (CMSIS) Github](https://github.com/STMicroelectronics/STM32CubeF0)
 
-### Exmaple and Project Templates
+## Toolchain
 
 * STM32CubeMX
-* SPL
-
-## Toolchains
-
-### Linux
-
-* GCC-ARM
-* STM32 Standard Peripheral Library
-* STLink software
-
-### Windows
-
-* IAR Embedded Workbench
-
-## RTOS
-
-FreeRTOS supports this architecture and has a couple of examples.
+* GCC
 
 ## Programming
 
