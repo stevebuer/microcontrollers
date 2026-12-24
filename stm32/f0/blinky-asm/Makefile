@@ -12,19 +12,27 @@ CPU     = -mcpu=cortex-m0 -mthumb
 
 TARGET  = blinky
 LINKER  = stm32f030f4.ld
-SRCS    = startup.s delay.s gpio.s uart.s main.s
-OBJS    = $(SRCS:.s=.o)
+BUILD   = build
+SRCS    = src/startup.s src/delay.s src/gpio.s src/uart.s src/main.s
+OBJS    = $(SRCS:src/%.s=$(BUILD)/%.o)
+INCLUDE = inc/stm32f0_reg.inc
+ASFLAGS = $(CPU) -Iinc
 
-all: $(TARGET).bin
+all: $(BUILD)/$(TARGET).bin
 
-%.o: %.s
-	$(AS) $(CPU) -o $@ $<
+$(BUILD):
+	mkdir -p $@
 
-$(TARGET).elf: $(OBJS) $(LINKER)
+$(BUILD)/%.o: src/%.s | $(BUILD)
+	$(AS) $(ASFLAGS) -o $@ $<
+
+$(BUILD)/gpio.o $(BUILD)/uart.o: $(INCLUDE)
+
+$(BUILD)/$(TARGET).elf: $(OBJS) $(LINKER)
 	$(LD) -T $(LINKER) -o $@ $(OBJS)
 
-$(TARGET).bin: $(TARGET).elf
+$(BUILD)/$(TARGET).bin: $(BUILD)/$(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
 
 clean:
-	rm -f *.o *.elf *.bin
+	rm -rf $(BUILD)

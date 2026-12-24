@@ -1,12 +1,13 @@
-PROJECT = c-blinky
+PROJECT = blinky-c
+BUILD = build
 
 include cmsis.mk
 
-MCU=STM32F051x8
+MCU=STM32F030x6
 
-C_SOURCES = gpio.c uart.c main.c
-ASM_SOURCES = startup_stm32f051x8.s
-LINKER_SCRIPT=STM32F051xx_FLASH.ld
+C_SOURCES = src/gpio.c src/uart.c src/main.c
+ASM_SOURCES = src/startup.s
+LINKER_SCRIPT = stm32f030f4.ld
 
 CC      = arm-none-eabi-gcc
 AS      = arm-none-eabi-as
@@ -18,24 +19,27 @@ CPU = -mcpu=cortex-m0 -mthumb
 CFLAGS += $(CPU) -O2 -ffreestanding -nostdlib -Wall -I./CMSIS/Include -I./Device
 LDFLAGS = $(CPU) -T $(LINKER_SCRIPT) -nostdlib
 
-OBJ = $(C_SOURCES:.c=.o) $(ASM_SOURCES:.s=.o)
+OBJ = $(C_SOURCES:src/%.c=$(BUILD)/%.o) $(ASM_SOURCES:src/%.s=$(BUILD)/%.o)
 
-all: $(PROJECT).bin
+all: $(BUILD)/$(PROJECT).bin
 
-%.o: %.c
+$(BUILD):
+	mkdir -p $@
+
+$(BUILD)/%.o: src/%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-%.o: %.s
+$(BUILD)/startup.o: $(ASM_SOURCES) | $(BUILD)
 	$(CC) $(CPU) -c $< -o $@
 
-$(PROJECT).elf: $(OBJ)
+$(BUILD)/$(PROJECT).elf: $(OBJ)
 	$(CC) $(LDFLAGS) $(OBJ) -o $@
 
-$(PROJECT).bin: $(PROJECT).elf
+$(BUILD)/$(PROJECT).bin: $(BUILD)/$(PROJECT).elf
 	$(OBJCOPY) -O binary $< $@
 
 clean:
-	rm -f *.o *.elf *.bin *.lst
+	rm -rf $(BUILD)
 
 dump:
-	$(OBJDUMP) -d $(PROJECT).elf > $(PROJECT).lst
+	$(OBJDUMP) -d $(BUILD)/$(PROJECT).elf > $(BUILD)/$(PROJECT).lst
